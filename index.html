@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Chimes 🌸</title>
+    <!-- Tailwind CSS for responsive layout & utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Romantic Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           CUSTOM THEME & TYPOGRAPHY
+           ========================================= */
+        :root {
+            --pink-bg-light: #fff0f5;
+            --pink-bg-mid: #ffd6e7;
+            --pink-bg-deep: #ffb3d1;
+            --rose-primary: #e11d48;
+            --rose-soft: #fb7185;
+            --lily-petal-dark: #d9468f;
+            --lily-petal-mid: #f472b6;
+            --lily-petal-light: #fbcfe8;
+            --lily-petal-tip: #fff5f9;
+            --stem-green: #2e7d32;
+            --stem-light: #66bb6a;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+      body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff5f8 0%, #ffe0ec 45%, #ffc2da 100%);
+            min-height: 100dvh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            color: #591c38;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 50px rgba(219, 39, 119, 0.15),
+                        0 4px 15px rgba(244, 114, 182, 0.1);
+        }
+
+        /* =========================================
+           FLOATING BACKGROUND PETALS & SPARKLES
+           ========================================= */
+        .petal-particle {
+            position: fixed;
+            top: -10%;
+            pointer-events: none;
+            z-index: 1;
+            border-radius: 150% 0 150% 0;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.85), rgba(244, 114, 182, 0.45));
+            box-shadow: 0 0 8px rgba(255, 192, 203, 0.4);
+            animation: fallAndSway linear infinite;
+        }
+
+        @keyframes fallAndSway {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            50% {
+                transform: translateY(50vh) translateX(35px) rotate(180deg);
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(112vh) translateX(-25px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Gentle Heartbeat Pulse */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 2.4s ease-in-out infinite;
+        }
+
+        /* Runaway No Button Transition */
+        #noBtn {
+            transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        transform 0.2s ease;
+        }
+
+        /* =========================================
+           PURE HTML & CSS PINK LILY FLOWER ART
+           ========================================= */
+        .lily-stage {
+            position: relative;
+            width: 300px;
+            height: 360px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin: 0 auto;
+        }
+
+        /* Soft magical glow behind the lily */
+        .lily-aura {
+            position: absolute;
+            top: 25px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 182, 213, 0.7) 0%, rgba(255, 228, 240, 0) 70%);
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+
+        .bloom-active .lily-aura {
+            animation: auraGlow 3.5s ease-out forwards 1.2s;
+        }
+
+        @keyframes auraGlow {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+
+        /* Green Stem */
+        .lily-stem {
+            position: relative;
+            width: 8px;
+            height: 0;
+            background: linear-gradient(to right, #1b5e20, #4caf50, #2e7d32);
+            border-radius: 8px 8px 2px 2px;
+            z-index: 2;
+            box-shadow: inset -1px 0 3px rgba(0,0,0,0.2);
+        }
+
+        .bloom-active .lily-stem {
+            animation: growStem 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes growStem {
+            0% { height: 0; }
+            100% { height: 195px; }
+        }
+
+        /* Lily Leaves (Long, slender lanceolate leaves) */
+        .lily-leaf {
+            position: absolute;
+            width: 85px;
+            height: 22px;
+            background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 60%, #81c784 100%);
+            border-radius: 0 90% 0 90%;
+            opacity: 0;
+            z-index: 1;
+            box-shadow: 0 4px 10px rgba(27, 94, 32, 0.15);
+        }
+
+        .lily-leaf::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            width: 88%;
+            height: 1.5px;
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-50%) rotate(-4deg);
+            border-radius: 50%;
+        }
+
+        .leaf-left-low {
+            bottom: 45px;
+            right: 5px;
+            transform-origin: bottom right;
+            transform: rotate(-10deg) scale(0);
+        }
+
+        .leaf-right-low {
+            bottom: 70px;
+            left: 5px;
+            border-radius: 90% 0 90% 0;
+            transform-origin: bottom left;
+            transform: rotate(10deg) scale(0);
+        }
+
+        .leaf-left-high {
+            bottom: 110px;
+            right: 5px;
+            width: 72px;
+            height: 18px;
+            transform-origin: bottom right;
+            transform: rotate(-5deg) scale(0);
+        }
+
+        .bloom-active .leaf-left-low {
+            animation: unfurlLeftLow 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.7s;
+        }
+        .bloom-active .leaf-right-low {
+            animation: unfurlRightLow 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.95s;
+        }
+        .bloom-active .leaf-left-high {
+            animation: unfurlLeftHigh 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 1.15s;
+        }
+
+        @keyframes unfurlLeftLow {
+            0% { opacity: 0; transform: rotate(15deg) scale(0); }
+            100% { opacity: 1; transform: rotate(-28deg) scale(1); }
+        }
+        @keyframes unfurlRightLow {
+            0% { opacity: 0; transform: rotate(-15deg) scale(0); }
+            100% { opacity: 1; transform: rotate(26deg) scale(1); }
+        }
+        @keyframes unfurlLeftHigh {
+            0% { opacity: 0; transform: rotate(10deg) scale(0); }
+            100% { opacity: 1; transform: rotate(-18deg) scale(1); }
+        }
+
+        /* Flower Head Container positioned at top of stem */
+        .lily-head {
+            position: absolute;
+            top: 145px; /* Aligns with top of 195px stem inside 360px container */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            z-index: 5;
+        }
+
+        /* Gentle swaying of the bloomed flower */
+        .bloom-active .lily-head {
+            animation: gentleFlowerSway 4.5s ease-in-out infinite 3.5s;
+        }
+
+        @keyframes gentleFlowerSway {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            33% { transform: translateX(-50%) rotate(2.2deg); }
+            66% { transform: translateX(-50%) rotate(-2deg); }
+        }
+
+        /* Individual Lily Petals (Pointed, curved, pink gradient + speckles) */
+        .lily-petal {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform-origin: bottom center;
+            border-radius: 50% 50% 45% 45% / 78% 78% 22% 22%;
+            opacity: 0;
+            box-shadow: 0 4px 16px rgba(190, 24, 93, 0.18),
+                        inset 0 -10px 20px rgba(157, 23, 77, 0.25);
+        }
+
+        /* Central midrib line on each petal */
+        .lily-petal::before {
+            content: '';
+            position: absolute;
+            bottom: 6%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 78%;
+            background: linear-gradient(to top, #be185d, rgba(255, 255, 255, 0.7));
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+
+        /* Characteristic Stargazer Pink Lily Freckles/Spots */
+        .lily-petal::after {
+            content: '';
+            position: absolute;
+            bottom: 18%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 45%;
+            background-image:
+                radial-gradient(circle, #9d174d 1.5px, transparent 2px),
+                radial-gradient(circle, #be185d 1.2px, transparent 1.8px),
+                radial-gradient(circle, #831843 1.4px, transparent 2px);
+            background-size: 12px 14px, 16px 12px, 10px 16px;
+            background-position: 0 0, 5px 6px, 8px 2px;
+            opacity: 0.55;
+            border-radius: 50%;
+        }
+
+        /* Back / Outer 3 Petals */
+        .petal-outer {
+            width: 54px;
+            height: 132px;
+            margin-left: -27px;
+            background: linear-gradient(
+                to top,
+                #9d174d 0%,
+                #db2777 32%,
+                #f472b6 70%,
+                #fce7f3 94%,
+                #ffffff 100%
+            );
+            z-index: 2;
+        }
+
+        /* Front / Inner 3 Petals (Slightly wider, brighter highlights) */
+        .petal-inner {
+            width: 60px;
+            height: 126px;
+            margin-left: -30px;
+            background: linear-gradient(
+                to top,
+                #be185d 0%,
+                #ec4899 35%,
+                #f9a8d4 75%,
+                #fff1f2 96%,
+                #ffffff 100%
+            );
+            z-index: 4;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+        }
+
+        /* Petal Blooming Keyframes */
+        .bloom-active .petal-out-top {
+            animation: bloomOutTop 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.35s;
+        }
+        .bloom-active .petal-out-left {
+            animation: bloomOutLeft 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.45s;
+        }
+        .bloom-active .petal-out-right {
+            animation: bloomOutRight 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.45s;
+        }
+
+        .bloom-active .petal-in-left {
+            animation: bloomInLeft 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.75s;
+        }
+        .bloom-active .petal-in-right {
+            animation: bloomInRight 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.75s;
+        }
+        .bloom-active .petal-in-bottom {
+            animation: bloomInBottom 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.9s;
+        }
+
+        @keyframes bloomOutTop {
+            0% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(-6px); }
+        }
+        @keyframes bloomOutLeft {
+            0% { opacity: 0; transform: scale(0.2) rotate(-15deg); }
+            100% { opacity: 1; transform: scale(1) rotate(-64deg); }
+        }
+        @keyframes bloomOutRight {
+            0% { opacity: 0; transform: scale(0.2) rotate(15deg); }
+            100% { opacity: 1; transform: scale(1) rotate(64deg); }
+        }
+
+        @keyframes bloomInLeft {
+            0% { opacity: 0; transform: scale(0.2) rotate(-10deg); }
+            100% { opacity: 0.98; transform: scale(0.96) rotate(-34deg); }
+        }
+        @keyframes bloomInRight {
+            0% { opacity: 0; transform: scale(0.2) rotate(10deg); }
+            100% { opacity: 0.98; transform: scale(0.96) rotate(34deg); }
+        }
+        @keyframes bloomInBottom {
+            0% { opacity: 0; transform: scale(0.2) rotate(180deg); }
+            100% { opacity: 0.96; transform: scale(0.9) rotate(180deg) translateY(-10px); }
+        }
+
+        /* Lily Stamens & Golden Anthers */
+        .stamen-group {
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 6;
+        }
+
+        .stamen {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 2.5px;
+            height: 0;
+            background: linear-gradient(to top, #a3e635, #fef08a);
+            border-radius: 4px;
+            transform-origin: bottom center;
+        }
+
+        /* Golden/Amber Anther Tip */
+        .stamen::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%) rotate(25deg);
+            width: 8px;
+            height: 4.5px;
+            background: radial-gradient(circle, #f59e0b, #b45309);
+            border-radius: 50%;
+            box-shadow: 0 0 6px rgba(245, 158, 11, 0.7);
+        }
+
+        /* Central Pistil */
+        .pistil {
+            position: absolute;
+            bottom: 0;
+            left: -1.5px;
+            width: 3.5px;
+            height: 0;
+            background: linear-gradient(to top, #65a30d, #fbcfe8);
+            border-radius: 4px;
+            transform-origin: bottom center;
+        }
+        .pistil::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 7px;
+            height: 7px;
+            background: #f43f5e;
+            border-radius: 50%;
+        }
+
+        .bloom-active .pistil {
+            animation: growStamenCenter 1.2s ease-out forwards 2.2s;
+        }
+        .bloom-active .stamen-1 {
+            animation: growStamen1 1.2s ease-out forwards 2.3s;
+        }
+        .bloom-active .stamen-2 {
+            animation: growStamen2 1.2s ease-out forwards 2.35s;
+        }
+        .bloom-active .stamen-3 {
+            animation: growStamen3 1.2s ease-out forwards 2.4s;
+        }
+        .bloom-active .stamen-4 {
+            animation: growStamen4 1.2s ease-out forwards 2.45s;
+        }
+
+        @keyframes growStamenCenter {
+            0% { height: 0; opacity: 0; }
+            100% { height: 68px; opacity: 1; }
+        }
+        @keyframes growStamen1 {
+            0% { height: 0; opacity: 0; transform: rotate(0deg); }
+            100% { height: 60px; opacity: 1; transform: rotate(-22deg); }
+        }
+        @keyframes growStamen2 {
+            0% { height: 0; opacity: 0; transform: rotate(0deg); }
+            100% { height: 62px; opacity: 1; transform: rotate(20deg); }
+        }
+        @keyframes growStamen3 {
+            0% { height: 0; opacity: 0; transform: rotate(0deg); }
+            100% { height: 52px; opacity: 1; transform: rotate(-38deg); }
+        }
+        @keyframes growStamen4 {
+            0% { height: 0; opacity: 0; transform: rotate(0deg); }
+            100% { height: 54px; opacity: 1; transform: rotate(36deg); }
+        }
+
+        /* =========================================
+           QUOTE & SCENE FADE-IN ANIMATIONS
+           ========================================= */
+        .quote-reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 1.4s ease, transform 1.4s ease;
+        }
+
+        .quote-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Equalizer Bars for Music Pill */
+        .eq-bar {
+            width: 3px;
+            background-color: #e11d48;
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+        .playing .eq-bar-1 { animation: eqBounce 0.7s ease-in-out infinite alternate; }
+        .playing .eq-bar-2 { animation: eqBounce 0.5s ease-in-out infinite alternate 0.2s; }
+        .playing .eq-bar-3 { animation: eqBounce 0.8s ease-in-out infinite alternate 0.1s; }
+
+        @keyframes eqBounce {
+            0% { height: 4px; }
+            100% { height: 15px; }
+        }
+    </style>
+</head>
+<body class="relative flex items-center justify-center min-h-[100dvh] px-4 pt-6 pb-24">
+    <!-- Container for Floating Pink Petals -->
+    <div id="petalsContainer" aria-hidden="true"></div>
+
+    <!-- ==========================================================
+         STAGE 1: OPENING PROMPT CARD (YES / RUNAWAY NO)
+         ========================================================== -->
+    <main id="stageOpening" class="relative z-10 w-full max-w-md transition-all duration-700 ease-out">
+        <div class="glass-card rounded-3xl p-8 sm:p-10 text-center relative overflow-visible">
+            <!-- Decorative Top Badge -->
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-pink-100 text-rose-500 text-3xl mb-5 shadow-inner animate-soft-pulse">
+                💌
+            </div>
+
+            <p class="text-xs uppercase tracking-[0.25em] text-pink-500 font-semibold mb-2">
+                A Little Surprise For You
+            </p>
+
+            <h1 class="font-script text-5xl sm:text-6xl text-rose-600 mb-3 drop-shadow-sm">
+                For Chimes
+            </h1>
+
+            <p class="text-base sm:text-lg text-pink-900/80 font-medium mb-8 leading-relaxed">
+                I made something special just for you.<br>
+                Will you open it? 🌸
+            </p>
+
+            <!-- Buttons Row -->
+            <div class="flex items-center justify-center gap-4 min-h-[56px]">
+                <!-- YES BUTTON -->
+                <button id="yesBtn"
+                        type="button"
+                        class="px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-base sm:text-lg shadow-lg shadow-pink-400/40 transform hover:scale-105 active:scale-95 transition-all cursor-pointer z-20">
+                    Yes 💖
+                </button>
+
+                <!-- Placeholder so layout stays balanced when No button escapes -->
+                <div id="noPlaceholder" class="w-[108px] h-[52px] hidden"></div>
+
+                <!-- RUNAWAY NO BUTTON -->
+                <button id="noBtn"
+                        type="button"
+                        class="px-8 py-3.5 rounded-full bg-white/90 hover:bg-pink-50 text-pink-600 border border-pink-200 font-semibold text-base sm:text-lg shadow-md cursor-pointer z-30">
+                    No 🙈
+                </button>
+            </div>
+
+            <!-- Playful Taunt Bubble when trying to click No -->
+            <p id="noTauntText" class="h-6 mt-4 text-sm font-semibold text-rose-500 transition-opacity duration-300 opacity-0">
+                Nice try, Chimes! 😉
+            </p>
+        </div>
+    </main>
+
+    <!-- ==========================================================
+         STAGE 2: CONFIRMATION DIALOG ("ARE YOU SURE?")
+         ========================================================== -->
+    <div id="stageConfirm"
+         class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-pink-950/30 backdrop-blur-sm transition-opacity duration-500 opacity-0">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-7 sm:p-8 text-center transform scale-95 transition-transform duration-300" id="confirmBox">
+            <div class="text-4xl mb-3">🌷</div>
+            <h2 class="font-serif-elegant text-2xl sm:text-3xl font-bold text-rose-700 mb-2">
+                Are you sure?
+            </h2>
+            <p class="text-sm sm:text-base text-pink-900/80 mb-7 leading-relaxed">
+                Once you open this, a little piece of my heart is going to bloom right in front of you... ✨
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="confirmYesBtn"
+                        type="button"
+                        class="w-full sm:w-auto px-7 py-3 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 text-white font-bold text-base shadow-lg shadow-pink-500/35 hover:shadow-pink-500/50 transform hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                    Yes, I'm sure! 💕
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         STAGE 3: BLOOMING PINK LILY + QUOTE + MUSIC PLAYER
+         ========================================================== -->
+    <section id="stageLily"
+             class="relative z-10 hidden w-full max-w-2xl mx-auto flex-col items-center justify-center text-center px-4 pt-4 pb-28 sm:py-4">
+
+        <!-- Header Title -->
+        <div id="lilyHeader" class="quote-reveal mb-1">
+            <span class="inline-block px-4 py-1 rounded-full bg-white/75 text-pink-600 text-xs font-bold tracking-widest uppercase shadow-sm mb-1">
+                Blooming For You
+            </span>
+            <h2 class="font-script text-4xl sm:text-5xl text-rose-600 drop-shadow-sm">
+                Dearest Chimes
+            </h2>
+        </div>
+
+        <!-- Pure HTML & CSS Pink Lily Illustration -->
+        <div id="lilyArtWrapper" class="lily-stage my-1">
+            <!-- Soft Radial Glow -->
+            <div class="lily-aura"></div>
+
+            <!-- Flower Petals & Stamens Head -->
+            <div class="lily-head">
+                <!-- 3 Outer Petals -->
+                <div class="lily-petal petal-outer petal-out-top"></div>
+                <div class="lily-petal petal-outer petal-out-left"></div>
+                <div class="lily-petal petal-outer petal-out-right"></div>
+
+                <!-- 3 Inner Petals -->
+                <div class="lily-petal petal-inner petal-in-left"></div>
+                <div class="lily-petal petal-inner petal-in-right"></div>
+                <div class="lily-petal petal-inner petal-in-bottom"></div>
+
+                <!-- Central Pistil & Stamens -->
+                <div class="stamen-group">
+                    <div class="pistil"></div>
+                    <div class="stamen stamen-1"></div>
+                    <div class="stamen stamen-2"></div>
+                    <div class="stamen stamen-3"></div>
+                    <div class="stamen stamen-4"></div>
+                </div>
+            </div>
+
+            <!-- Green Stem & Leaves -->
+            <div class="lily-stem">
+                <div class="lily-leaf leaf-left-low"></div>
+                <div class="lily-leaf leaf-right-low"></div>
+                <div class="lily-leaf leaf-left-high"></div>
+            </div>
+        </div>
+
+<!-- Heartfelt Quote Card -->
+        <div id="quoteCard" class="quote-reveal glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 max-w-lg w-full mt-2 mx-auto">
+            <p class="font-serif-elegant italic text-base sm:text-xl text-rose-900 leading-relaxed mb-3 sm:mb-4">
+                “A pink lily in full bloom, soft, rare, and unforgettable, just like your name, <span class="font-bold text-rose-600 not-italic">Chimes</span>.”
+            </p>
+
+            <div class="flex items-center justify-center gap-2 text-pink-500 text-xs sm:text-sm font-semibold mb-4">
+                <span>🌸</span>
+                <span>Always & Forever</span>
+                <span>🌸</span>
+            </div>
+
+            <!-- Replay Bloom Button -->
+          <button id="replayBtn"
+        type="button"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2 rounded-full bg-pink-100/90 hover:bg-pink-200/90 active:scale-95 text-rose-600 text-sm font-bold transition-all cursor-pointer shadow-sm">
+    <span>🔄</span> Replay Bloom
+</button>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         FLOATING MUSIC PLAYER ("Libu-Libong Buwan (Uuwian)")
+         ========================================================== -->
+    <div id="musicPill"
+         class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-auto z-50 hidden items-center justify-between sm:justify-start gap-3 glass-card rounded-full px-4 py-2.5 shadow-xl border border-pink-200">
+        <!-- HTML5 Audio Element wired directly to your downloaded song.mp3 -->
+        <audio id="bgAudio" src="song.mp3" loop preload="auto"></audio>
+
+        <!-- Play / Pause Button -->
+        <button id="audioToggleBtn"
+                type="button"
+                aria-label="Toggle music"
+                class="w-9 h-9 rounded-full bg-rose-500 hover:bg-rose-600 text-white flex items-center justify-center shadow-md transition-transform active:scale-90 cursor-pointer shrink-0">
+            <span id="audioIcon">⏸</span>
+        </button>
+
+        <!-- Song Info + Equalizer -->
+        <div class="flex items-center gap-2.5 overflow-hidden">
+            <div id="eqVisualizer" class="flex items-end gap-0.5 h-4 playing shrink-0">
+                <span class="eq-bar eq-bar-1 h-2"></span>
+                <span class="eq-bar eq-bar-2 h-3"></span>
+                <span class="eq-bar eq-bar-3 h-1.5"></span>
+            </div>
+            <div class="text-left truncate">
+                <p id="songTitle" class="text-xs font-bold text-rose-700 truncate">
+                    Libu-Libong Buwan (Uuwian)
+                </p>
+                <p id="songSubtitle" class="text-[10px] text-pink-600 truncate">
+                    Kyle Raphael • Playing now
+                </p>
+            </div>
+        </div>
+
+        <!-- File Picker in case you want to select your downloaded file manually -->
+        <label for="mp3Upload"
+               title="Select your downloaded song file"
+               class="ml-1 px-2.5 py-1.5 rounded-full bg-pink-100 hover:bg-pink-200 text-rose-600 text-xs font-bold cursor-pointer transition-colors shrink-0 flex items-center gap-1">
+            <span>🎵</span>
+            <span class="hidden sm:inline">Select File</span>
+            <input id="mp3Upload" type="file" accept="audio/*" class="hidden">
+        </label>
+    </div>
+
+    <script>
+        /**
+         * =================================================================
+         * INTERACTIVE LOGIC FOR "FOR CHIMES" WEBSITE
+         * =================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // DOM Elements
+            const petalsContainer = document.getElementById('petalsContainer');
+            const stageOpening = document.getElementById('stageOpening');
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const noPlaceholder = document.getElementById('noPlaceholder');
+            const noTauntText = document.getElementById('noTauntText');
+
+            const stageConfirm = document.getElementById('stageConfirm');
+            const confirmBox = document.getElementById('confirmBox');
+            const confirmYesBtn = document.getElementById('confirmYesBtn');
+
+            const stageLily = document.getElementById('stageLily');
+            const lilyArtWrapper = document.getElementById('lilyArtWrapper');
+            const lilyHeader = document.getElementById('lilyHeader');
+            const quoteCard = document.getElementById('quoteCard');
+            const replayBtn = document.getElementById('replayBtn');
+
+            // Audio Elements
+            const musicPill = document.getElementById('musicPill');
+            const bgAudio = document.getElementById('bgAudio');
+            const audioToggleBtn = document.getElementById('audioToggleBtn');
+            const audioIcon = document.getElementById('audioIcon');
+            const eqVisualizer = document.getElementById('eqVisualizer');
+            const songSubtitle = document.getElementById('songSubtitle');
+            const mp3Upload = document.getElementById('mp3Upload');
+
+            // -------------------------------------------------------------
+            // 1. FLOATING PINK PETALS BACKGROUND GENERATOR
+            // -------------------------------------------------------------
+            function createPetals() {
+                const petalCount = 22;
+                for (let i = 0; i < petalCount; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal-particle';
+                    const size = Math.random() * 12 + 8;
+                    petal.style.width = `${size}px`;
+                    petal.style.height = `${size * 0.75}px`;
+                    petal.style.left = `${Math.random() * 100}vw`;
+                    petal.style.animationDuration = `${Math.random() * 8 + 7}s`;
+                    petal.style.animationDelay = `${Math.random() * 8}s`;
+                    petalsContainer.appendChild(petal);
+                }
+            }
+            createPetals();
+
+            // -------------------------------------------------------------
+            // 2. CLICK-ONLY RUNAWAY "NO" BUTTON (FULL SCREEN DODGE)
+            //    Triggers ONLY on actual 'click', jumping across all corners
+            //    and edges of the screen if she keeps persistently clicking it.
+            // -------------------------------------------------------------
+            const tauntMessages = [
+                "Nice try, Chimes! 😉",
+                "Still clicking No?! Catch me if you can! 🏃‍♀️💨",
+                "Persistent ka talaga, Chimes! 😆",
+                "Oops, wrong button! Yes is right there 👉💖",
+                "You can't say No to a surprise made for you! 🌸",
+                "Around the world we go~ Click Yes na! 💕",
+                "Okay, last chance... just click Yes! 🥰"
+            ];
+            let noClickCount = 0;
+            let isNoDetached = false;
+
+            function dodgeNoButtonOnClick(e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const btnRect = noBtn.getBoundingClientRect();
+
+                // Detach from the card on the first click so it can roam the entire screen
+                if (!isNoDetached) {
+                    isNoDetached = true;
+                    noPlaceholder.classList.remove('hidden');
+
+                    // Move button to document.body so fixed positioning uses the full viewport
+                    document.body.appendChild(noBtn);
+                    noBtn.style.position = 'fixed';
+                    noBtn.style.left = `${btnRect.left}px`;
+                    noBtn.style.top = `${btnRect.top}px`;
+                    noBtn.style.margin = '0';
+                    noBtn.style.zIndex = '50';
+
+                    // Force layout reflow so the first transition animates smoothly
+                    void noBtn.offsetWidth;
+                }
+
+                const viewportW = window.innerWidth;
+                const viewportH = window.innerHeight;
+                const pad = 20;
+                const maxX = Math.max(pad, viewportW - btnRect.width - pad);
+                const maxY = Math.max(pad, viewportH - btnRect.height - pad);
+                const cardRect = stageOpening.getBoundingClientRect();
+
+                // Pick a random spot anywhere across the full viewport,
+                // ensuring it jumps far away and doesn't hide behind the center card
+                let targetX = pad;
+                let targetY = pad;
+                let bestDistance = 0;
+
+                for (let attempt = 0; attempt < 25; attempt++) {
+                    const candidateX = Math.floor(Math.random() * (maxX - pad + 1)) + pad;
+                    const candidateY = Math.floor(Math.random() * (maxY - pad + 1)) + pad;
+
+                    const overlapsCard =
+                        candidateX + btnRect.width > cardRect.left - 12 &&
+                        candidateX < cardRect.right + 12 &&
+                        candidateY + btnRect.height > cardRect.top - 12 &&
+                        candidateY < cardRect.bottom + 12;
+
+                    const dist = Math.hypot(candidateX - btnRect.left, candidateY - btnRect.top);
+
+                    if (!overlapsCard && dist > 140) {
+                        targetX = candidateX;
+                        targetY = candidateY;
+                        break;
+                    }
+
+                    if (dist > bestDistance) {
+                        bestDistance = dist;
+                        targetX = candidateX;
+                        targetY = candidateY;
+                    }
+                }
+
+                // Apply new full-screen coordinates with a playful tilt
+                const tilt = (Math.random() * 20 - 10).toFixed(1);
+                noBtn.style.left = `${targetX}px`;
+                noBtn.style.top = `${targetY}px`;
+                noBtn.style.transform = `rotate(${tilt}deg) scale(1.05)`;
+                setTimeout(() => {
+                    noBtn.style.transform = 'rotate(0deg) scale(1)';
+                }, 260);
+
+                // Update persistent taunt message
+                noTauntText.textContent = tauntMessages[noClickCount % tauntMessages.length];
+                noTauntText.classList.remove('opacity-0');
+                noClickCount++;
+            }
+
+            // Only trigger when she actually clicks the No button
+            noBtn.addEventListener('click', dodgeNoButtonOnClick);
+
+            // Keep the runaway button inside the screen if the window resizes
+            window.addEventListener('resize', () => {
+                if (!isNoDetached) return;
+                const rect = noBtn.getBoundingClientRect();
+                const maxX = Math.max(16, window.innerWidth - rect.width - 16);
+                const maxY = Math.max(16, window.innerHeight - rect.height - 16);
+                noBtn.style.left = `${Math.min(rect.left, maxX)}px`;
+                noBtn.style.top = `${Math.min(rect.top, maxY)}px`;
+            });
+
+            // -------------------------------------------------------------
+            // 3. STAGE 1 -> STAGE 2 ("ARE YOU SURE?" CONFIRMATION DIALOG)
+            // -------------------------------------------------------------
+            yesBtn.addEventListener('click', () => {
+                if (isNoDetached) {
+                    noBtn.style.display = 'none';
+                }
+                stageConfirm.classList.remove('hidden');
+                stageConfirm.classList.add('flex');
+                requestAnimationFrame(() => {
+                    stageConfirm.classList.remove('opacity-0');
+                    confirmBox.classList.remove('scale-95');
+                    confirmBox.classList.add('scale-100');
+                });
+            });
+
+            // -------------------------------------------------------------
+            // 4. REAL MP3 AUDIO PLAYER ("Libu-Libong Buwan (Uuwian)")
+            //    Plays your downloaded `song.mp3` file automatically,
+            //    or lets you pick the downloaded file via the button.
+            // -------------------------------------------------------------
+            let isPlaying = false;
+
+            function startMusic() {
+                bgAudio.play()
+                    .then(() => {
+                        isPlaying = true;
+                        audioIcon.textContent = '⏸';
+                        eqVisualizer.classList.add('playing');
+                    })
+                    .catch(() => {
+                        // If `song.mp3` is not in the folder yet, prompt to select the file
+                        isPlaying = false;
+                        audioIcon.textContent = '▶';
+                        eqVisualizer.classList.remove('playing');
+                        songSubtitle.textContent = 'Tap "Select File" to load your song';
+                    });
+            }
+
+            function pauseMusic() {
+                bgAudio.pause();
+                isPlaying = false;
+                audioIcon.textContent = '▶';
+                eqVisualizer.classList.remove('playing');
+            }
+
+            audioToggleBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    pauseMusic();
+                } else {
+                    startMusic();
+                }
+            });
+
+            // Load your downloaded audio file directly if selected
+            mp3Upload.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const objectUrl = URL.createObjectURL(file);
+                bgAudio.src = objectUrl;
+                songSubtitle.textContent = `Playing: ${file.name}`;
+                startMusic();
+            });
+
+            // -------------------------------------------------------------
+            // 5. STAGE 2 -> STAGE 3 (BLOOMING PINK LILY + QUOTE)
+            // -------------------------------------------------------------
+            function triggerLilyBloom() {
+                // Reset animations cleanly for replay
+                lilyArtWrapper.classList.remove('bloom-active');
+                lilyHeader.classList.remove('visible');
+                quoteCard.classList.remove('visible');
+
+                // Force browser reflow
+                void lilyArtWrapper.offsetWidth;
+
+                // Start flower bloom
+                lilyArtWrapper.classList.add('bloom-active');
+
+                // Fade in header immediately
+                setTimeout(() => {
+                    lilyHeader.classList.add('visible');
+                }, 300);
+
+                // Fade in Chimes' quote once petals open
+                setTimeout(() => {
+                    quoteCard.classList.add('visible');
+                }, 2600);
+            }
+
+            confirmYesBtn.addEventListener('click', () => {
+                // Fade out Confirmation Modal & Opening Card
+                stageConfirm.classList.add('opacity-0');
+                stageOpening.classList.add('opacity-0', 'scale-95');
+
+                setTimeout(() => {
+                    stageConfirm.classList.add('hidden');
+                    stageConfirm.classList.remove('flex');
+                    stageOpening.style.display = 'none';
+
+                    // Reveal Lily Stage
+                    stageLily.classList.remove('hidden');
+                    stageLily.classList.add('flex');
+
+                    // Reveal Music Pill & Start Music
+                    musicPill.classList.remove('hidden');
+                    musicPill.classList.add('flex');
+                    startMusic();
+
+                    // Trigger Pure HTML/CSS Pink Lily Animation
+                    triggerLilyBloom();
+                }, 450);
+            });
+
+            // Replay Bloom Button
+            replayBtn.addEventListener('click', () => {
+                triggerLilyBloom();
+            });
+        });
+    </script>
+</body>
+</html>
